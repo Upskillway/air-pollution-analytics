@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>AQI Dashboard</h1>
+<p class="muted">Pollutant-wise sub-index and overall AQI (CPCB breakpoints)</p>
+<form class="card filters" method="get" action="{{ url_for('dashboard') }}">
+  <label>Station<select name="station">
+    {% for s in stations %}<option value="{{ s.station_id }}" {{ 'selected' if s.station_id == station }}>{{ s.station_name }}</option>{% endfor %}
+  </select></label>
+  <label>From<input type="date" name="start" value="{{ start }}"></label>
+  <label>To<input type="date" name="end" value="{{ end }}"></label>
+  <button type="submit">Show AQI</button>
+</form>
+<div class="row">
+  <div class="card wide">
+    <b>Daily AQI by pollutant</b>
+    <div class="scroll"><table>
+      <tr><th>Date</th>{% for l in c.labels %}<th>{{ l }}</th>{% endfor %}<th>AQI</th><th>Category</th></tr>
+      {% for r in c.rows %}
+      <tr><td>{{ r.date }}</td>{% for s in r.subs %}<td>{{ s if s is not none else '-' }}</td>{% endfor %}
+        <td><b>{{ r.aqi }}</b></td><td><span class="pill" style="background: {{ r.colour }}">{{ r.category }}</span></td></tr>
+      {% endfor %}
+    </table></div>
+  </div>
+  <div class="card">
+    <img src="data:image/png;base64,{{ c.chart }}" alt="Average sub-index per pollutant">
+    <p>Average AQI <b>{{ c.avg_aqi }}</b> ({{ c.avg_cat[0] }}); main pollutant <b>{{ c.prominent }}</b>.</p>
+    <p class="muted">{{ '{:,}'.format(c.n_readings) }} hourly readings processed in {{ c.seconds }} s.</p>
+  </div>
+</div>
+{% endblock %}

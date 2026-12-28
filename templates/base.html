@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AirQ Analytics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="nav">
+  <span class="brand">AirQ Analytics</span>
+  <a href="{{ url_for('home') }}" class="{{ 'on' if page == 'home' }}">Home</a>
+  <a href="{{ url_for('dashboard') }}" class="{{ 'on' if page == 'dashboard' }}">AQI Dashboard</a>
+  <a href="{{ url_for('trends') }}" class="{{ 'on' if page == 'trends' }}">Trends</a>
+  <a href="{{ url_for('alerts') }}" class="{{ 'on' if page == 'alerts' }}">Alerts</a>
+  <span class="right">Offline · SQLite</span>
+</nav>
+<main class="wrap">
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

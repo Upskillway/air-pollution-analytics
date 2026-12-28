@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Air Pollution Analytics using Big Data</h1>
+<p class="muted">CPCB-format air quality data · {{ c.city }} · {{ c.period }}</p>
+<div class="row">
+  <div class="card stat"><div class="l">Records in database</div><div class="v">{{ c.records }}</div></div>
+  <div class="card stat"><div class="l">Monitoring stations</div><div class="v">{{ c.n_stations }}</div></div>
+  <div class="card stat"><div class="l">City covered</div><div class="v">{{ c.city }}</div></div>
+  <div class="card stat"><div class="l">Pollutants tracked</div><div class="v">{{ c.n_pollutants }}</div></div>
+</div>
+<div class="row">
+  <div class="card aqibox">
+    <div class="lbl">Latest day · {{ c.station }} · {{ c.date }}</div>
+    <div class="ring" style="background: {{ c.colour }}">
+      <div class="num">{{ c.aqi }}</div><div>AQI · {{ c.category }}</div>
+    </div>
+    <div class="muted">Prominent pollutant: <b>{{ c.prominent }}</b></div>
+    <div class="scale">{% for name, col in c.scale %}<span style="background: {{ col }}">{{ name }}</span>{% endfor %}</div>
+  </div>
+  <div class="grid2">
+    <a class="card mod" href="{{ url_for('dashboard') }}"><b>AQI Dashboard</b><span class="muted">Station-wise AQI with pollutant breakdown</span></a>
+    <a class="card mod" href="{{ url_for('trends') }}"><b>Trend Analysis</b><span class="muted">Monthly, seasonal patterns and correlations</span></a>
+    <a class="card mod" href="{{ url_for('trends') }}"><b>Hotspots</b><span class="muted">Stations with the highest average pollution</span></a>
+    <a class="card mod" href="{{ url_for('alerts') }}"><b>Alerts</b><span class="muted">Daily averages above CPCB limits</span></a>
+  </div>
+</div>
+{% endblock %}

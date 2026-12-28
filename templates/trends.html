@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Trend Analysis</h1>
+<p class="muted">{{ c.pollutant }} is highest in {{ c.peak }} and lowest in {{ c.low }}</p>
+<form class="card filters" method="get" action="{{ url_for('trends') }}">
+  <label>Station<select name="station">
+    {% for s in stations %}<option value="{{ s.station_id }}" {{ 'selected' if s.station_id == station }}>{{ s.station_name }}</option>{% endfor %}
+  </select></label>
+  <label>Pollutant<select name="pollutant">
+    {% for p, l in pollutants %}<option value="{{ p }}" {{ 'selected' if p == pollutant }}>{{ l }}</option>{% endfor %}
+  </select></label>
+  <button type="submit">Update</button>
+</form>
+<div class="card"><img src="data:image/png;base64,{{ c.monthly }}" alt="Monthly trend"></div>
+<div class="card"><img src="data:image/png;base64,{{ c.heatmap }}" alt="Seasonal heatmap"></div>
+<div class="row">
+  <div class="card"><img src="data:image/png;base64,{{ c.corr_chart }}" alt="Correlation heatmap">
+    <p>{% for name, r in c.pairs %}{{ name }}: <b>r = {{ r }}</b>{{ ', ' if not loop.last }}{% endfor %}</p></div>
+  <div class="card wide"><b>Hotspots: average {{ c.pollutant }} by station</b>
+    {% for h in c.hotspots %}
+    <div class="bar"><span>{{ h.name }}</span><i style="width: {{ (h.aqi / 3) | round }}%; background: {{ h.colour }}"></i><b>{{ h.value }} · AQI {{ h.aqi }}</b></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

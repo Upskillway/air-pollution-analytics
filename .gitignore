@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+air_quality.db
+data/readings.csv

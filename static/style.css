@@ -1,0 +1,37 @@
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f3f5f8; color: #1f2937; font-size: 14px }
+.nav { background: #0f5132; color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 22px; padding: 0 24px; min-height: 54px }
+.nav .brand { font-weight: 700; font-size: 17px; margin-right: 12px }
+.nav a { color: #cfe9db; text-decoration: none; padding: 16px 0 14px; border-bottom: 2px solid transparent }
+.nav a.on { color: #fff; font-weight: 600; border-color: #fff }
+.nav .right { margin-left: auto; font-size: 12px; color: #cfe9db }
+.wrap { padding: 20px 24px; max-width: 1240px }
+h1 { font-size: 22px; margin: 0 0 4px }
+.muted { color: #6b7280; font-size: 13px }
+.row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; flex: 1 1 200px; margin-top: 14px }
+.row .card { margin-top: 0 }
+.card.wide { flex: 2 1 420px }
+.card img { max-width: 100%; display: block; margin: 0 auto }
+.stat .l { color: #6b7280; font-size: 12px }
+.stat .v { font-size: 26px; font-weight: 700; margin-top: 4px }
+.aqibox { flex: 0 1 340px; text-align: center }
+.lbl { font-size: 12px; color: #6b7280; text-align: left }
+.ring { width: 170px; height: 170px; border-radius: 50%; margin: 16px auto 8px; color: #fff; display: flex; flex-direction: column; justify-content: center }
+.ring .num { font-size: 54px; font-weight: 700; line-height: 1 }
+.scale { display: flex; margin-top: 12px; border-radius: 6px; overflow: hidden }
+.scale span { flex: 1; color: #fff; font-size: 10px; padding: 4px 0 }
+.grid2 { flex: 1 1 380px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px }
+.grid2 .card { margin: 0 }
+.mod { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px }
+.filters { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end }
+.filters label { display: flex; flex-direction: column; font-size: 12px; color: #6b7280; gap: 4px }
+select, input, button { font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; min-height: 38px }
+button { background: #198754; color: #fff; border: 0; font-weight: 600; cursor: pointer }
+.scroll { overflow-x: auto }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px }
+th { background: #f1f5f9; text-align: left; padding: 7px 9px; white-space: nowrap }
+td { padding: 6px 9px; border-bottom: 1px solid #f0f2f5; white-space: nowrap }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 12px; color: #fff; font-size: 12px; font-weight: 600 }
+.bar { display: grid; grid-template-columns: 150px 1fr auto; gap: 10px; align-items: center; margin-top: 10px }
+.bar i { height: 14px; border-radius: 4px; display: block }
